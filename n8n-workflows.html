@@ -40,8 +40,8 @@
         <p>The common thread is a familiar interface: I receive my reading and record expenses in Telegram, with n8n connecting the steps behind the scenes.</p>
         <ul>
           <li><a href="#cyprus-brief">Cyprus Brief</a> — five articles daily.</li>
-          <li><a href="#ai-automation-brief">AI and Automation Brief</a> — five articles daily.</li>
-          <li><a href="#expense-tracker">expense-tracker</a> — message, log, confirmation.</li>
+          <li><a href="#ai-automation-brief">AI &amp; Automation Digest</a> — up to five recent articles.</li>
+          <li><a href="#expense-tracker">ExpenseLogger</a> — message, log, confirmation.</li>
         </ul>
       </section>
       <section class="section" id="cyprus-brief" aria-labelledby="cyprus-title" tabindex="-1">
@@ -52,20 +52,20 @@
         </div>
       </section>
       <section class="section" id="ai-automation-brief" aria-labelledby="ai-title" tabindex="-1">
-        <h2 class="section-title" id="ai-title">02 / AI AND AUTOMATION BRIEF</h2>
+        <h2 class="section-title" id="ai-title">02 / AI &amp; AUTOMATION DIGEST</h2>
         <div class="stage-panel">
-          <div class="stage-heading"><span class="card-meta">Daily news · Telegram delivery</span><h3>Keeping up with AI and automation</h3><p>My AI and Automation Brief sends five articles daily to my Telegram. It brings a second area of interest into the same reading routine.</p></div>
-          <ol class="sample-articles"><li><span class="source-label">01 / Cadence</span><strong>Daily brief</strong><span>A separate n8n workflow for AI and automation reading.</span></li><li><span class="source-label">02 / Delivery</span><strong>Five articles to Telegram</strong><span>A daily set of articles delivered to my Telegram.</span></li></ol>
+          <div class="stage-heading"><span class="card-meta">Daily news · Telegram delivery</span><h3>Keeping up with AI and automation</h3><p>I built this because I wanted a short briefing I could actually get through. I used the Telegram app; well because you don't have many options on messaging apps integrating with n8n. The workflow gathers articles from five feeds, removes duplicate links and checks what it has already sent. It takes up to five recent articles, with no more than two from one source. It then prepares short summaries, sends the digest to Telegram and records the links for next time.</p></div>
+          <ol class="sample-articles"><li><span class="source-label">01 / Cadence</span><strong>Daily brief</strong><span>A separate n8n workflow for AI and automation reading.</span></li><li><span class="source-label">02 / Delivery</span><strong>Up to five stories in Telegram</strong><span>The digest remembers which links it already sent.</span></li></ol>
         </div>
       </section>
       <section class="section" id="expense-tracker" aria-labelledby="expense-title" tabindex="-1">
-        <h2 class="section-title" id="expense-title">03 / EXPENSE-TRACKER</h2>
+        <h2 class="section-title" id="expense-title">03 / EXPENSELOGGER</h2>
         <div class="stage-panel">
-          <div class="stage-heading"><span class="card-meta">Telegram → n8n → Google Sheets → Telegram</span><h3>From a quick message to a recorded expense</h3><p>I text an expense to my Telegram bot. The message goes to n8n, which logs the expense in a Google Sheet and sends me a confirmation on Telegram.</p></div>
+          <div class="stage-heading"><span class="card-meta">Telegram → n8n → Google Sheets → Telegram</span><h3>From a quick message to a recorded expense</h3><p>If I have to open a spreadsheet to log a coffee, I probably won’t do it. So I built a Telegram bot that takes a message like “€4.50 coffee” or “€4,50 καφές” and uses AI to extract the amount, currency, category and description. If the message contains more than one expense or the amount isn’t clear, the bot asks me to send it again rather than guessing.</p></div>
           <ol class="sample-articles">
             <li><span class="source-label">01 / Capture</span><strong>Text the bot</strong><span>I send an expense through Telegram.</span></li>
-            <li><span class="source-label">02 / Connect</span><strong>Pass it to n8n</strong><span>The workflow receives the expense message.</span></li>
-            <li><span class="source-label">03 / Record</span><strong>Log to Google Sheets</strong><span>n8n adds the expense to my sheet.</span></li>
+            <li><span class="source-label">02 / Connect</span><strong>Extract one expense</strong><span>The workflow accepts English or Greek and asks for clarification when needed.</span></li>
+            <li><span class="source-label">03 / Record</span><strong>Log to Google Sheets</strong><span>Rows are matched by Telegram message ID. Retrying the same message updates the existing row instead of adding another.</span></li>
             <li><span class="source-label">04 / Confirm</span><strong>Reply in Telegram</strong><span>I receive confirmation after the expense is logged.</span></li>
           </ol>
         </div>
@@ -74,7 +74,7 @@
         <h2 class="section-title" id="approach-title">ONE INTERFACE, THREE ROUTINES</h2>
         <p>These workflows connect daily information delivery and expense capture through Telegram. The briefs bring reading to me; the expense tracker lets me send a quick message and receive confirmation that it has been recorded.</p>
         <p><a href="n8n-ai-news-workflow.html#workflow-demo">Explore the news workflow simulation →</a></p>
-        <p class="demo-note">The linked simulation uses fictional, prepared data to illustrate a news workflow. It is a separate example from these personal automations.</p>
+        <p class="demo-note">The examples use fictional data. The linked simulation illustrates the digest without connecting to any of my live automations.</p>
       </section>
       <nav class="project-navigation" aria-label="Project navigation">
         <a href="thelab.html#selected-projects">← All projects</a>

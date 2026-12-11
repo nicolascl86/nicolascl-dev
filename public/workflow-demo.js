@@ -8,7 +8,7 @@
   const reset = document.getElementById('reset-workflow');
   const status = document.getElementById('workflow-status');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const labels = ['Collected 4 sample articles.', 'Removed 1 duplicate. 3 unique stories remain.', 'Prepared 3 example summaries.', 'Sample complete. Your digest is ready for review.'];
+  const labels = ['Collected 6 sample articles.', 'Removed a duplicate, a previously sent article and a third story from one source.', 'Prepared 3 example summaries.', 'Sample complete. Your digest is ready for review.'];
   let timer = null;
   let running = false;
   const stageFromHash = () => panels.findIndex(panel => `#${panel.id}` === location.hash);
