@@ -1,4 +1,4 @@
-@import url("styles.css?v=c3edf59e1958");
+@import url("styles.css?v=f19e6a53f618");
 .area-link { display:block; height:100%; text-decoration:none; color:var(--ink); padding:20px; border:1px solid var(--line); border-radius:12px; }
 .area-link:hover { border-color:var(--accent-text); background:var(--soft); }
 /* Portfolio cards and detail pages */
