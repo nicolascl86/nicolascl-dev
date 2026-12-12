@@ -88,8 +88,10 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px 3
 /* Motion pass: scroll reveals, hero stagger, sticky header, card life.
    Everything is gated behind prefers-reduced-motion and a JS-added class,
    so no-JS and reduced-motion visitors get the static page unchanged. */
-@view-transition { navigation: auto; }
 @media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation: auto; }
+  html { scroll-padding-top:96px; }
+  @media(max-width:600px) { html { scroll-padding-top:148px; } }
   header { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(10px); transition:padding 240ms ease; }
   header.scrolled { padding:14px 0; }
   .hero .eyebrow, .hero h1, .hero .lead, .hero .intro, .hero .hero-actions { animation:arrive 700ms cubic-bezier(.22,1,.36,1) both; }
