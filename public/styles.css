@@ -84,3 +84,30 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px 3
 .latest-note-card .card-action { padding-top:20px; }
 .latest-note-card p { color:var(--muted); font-size:.9375rem; line-height:1.75; margin:0; }
 @media(max-width:600px) { .site-nav { order:3; width:100%; margin-left:0; gap:4px 24px; } .theme-toggle { margin-left:auto; } }
+
+/* Motion pass: scroll reveals, hero stagger, sticky header, card life.
+   Everything is gated behind prefers-reduced-motion and a JS-added class,
+   so no-JS and reduced-motion visitors get the static page unchanged. */
+@view-transition { navigation: auto; }
+@media(prefers-reduced-motion:no-preference) {
+  header { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(10px); transition:padding 240ms ease; }
+  header.scrolled { padding:14px 0; }
+  .hero .eyebrow, .hero h1, .hero .lead, .hero .intro, .hero .hero-actions { animation:arrive 700ms cubic-bezier(.22,1,.36,1) both; }
+  .hero h1 { animation-delay:80ms; }
+  .hero .lead { animation-delay:180ms; }
+  .hero .intro { animation-delay:280ms; }
+  .hero .hero-actions { animation-delay:380ms; }
+  .hero-preview { animation-delay:480ms; }
+  .status-dot { animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow:0 0 0 6px transparent; } }
+  .flow-arrow { display:inline-block; animation:nudge 2.4s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(4px); } }
+  @media(max-width:480px) { .flow-arrow { animation:none; } }
+  .js-motion .reveal { opacity:0; transform:translateY(24px); transition:opacity 700ms cubic-bezier(.22,1,.36,1), transform 700ms cubic-bezier(.22,1,.36,1); }
+  .js-motion .reveal.in { opacity:1; transform:none; }
+  .work-card .card-action, .preview-link { transition:color 160ms ease, letter-spacing 240ms ease; }
+  .work-card:hover .card-action { letter-spacing:.02em; }
+  .work-card .number { transition:transform 240ms ease; display:inline-block; }
+  .work-card:hover .number { transform:scale(1.18); }
+  .exploring { background:linear-gradient(180deg, transparent, var(--soft) 18%, var(--soft) 82%, transparent); border-radius:16px; padding-left:clamp(20px,4vw,40px); padding-right:clamp(20px,4vw,40px); }
+}

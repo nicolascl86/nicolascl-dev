@@ -76,3 +76,32 @@
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
 })();
+// Motion pass: reveal sections/cards on scroll and shrink the sticky header.
+// Skipped entirely for reduced-motion visitors; content is visible by default
+// and only hidden once this script confirms it can reveal it again.
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-motion');
+  const targets = document.querySelectorAll('.section, .work-card, .project-card, footer');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach((el, i) => {
+    el.classList.add('reveal');
+    const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList && (c.classList.contains('work-card') || c.querySelector(':scope > .work-card'))) : [];
+    const index = siblings.indexOf(el);
+    if (index > 0) el.style.transitionDelay = `${Math.min(index, 3) * 90}ms`;
+    observer.observe(el);
+  });
+  const header = document.querySelector('header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
